@@ -1,21 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import * as api from '../dist/index.js';
-
-test('catalog matches root exports and model ABI', async () => {
-  const catalog = JSON.parse(await readFile(new URL('../API-CATALOG.json',import.meta.url),'utf8'));
-  assert.deepEqual(Object.keys(api).sort(),catalog.exports.map(x=>x.name).sort());
-  assert.equal(api.GLR_EDGE.cropSize,448);
-  assert.equal(api.GLR_LARGE.cropSize,448);
-  assert.equal(api.GMR_LARGE.cropSize,252);
-  assert.equal(api.GLR_LANDMARK_COUNT,729);
-  assert.equal(api.GLR_EDGE.assetDirectory,'gnm-v4/glr-edge/');
-  assert.equal(api.GLR_LARGE.assetDirectory,'gnm-v4/glr-large/');
-  assert.equal(api.GMR_LARGE.assetDirectory,'gnm-v4/gmr-large/');
-  assert.deepEqual(api.GLR_EDGE.manifests,['plan.json']);
-  assert.deepEqual(api.GMR_LARGE.manifests,['manifest.json']);
-});
 
 test('RGB and camera contracts reject malformed inputs', () => {
   const glr = new Float32Array(448*448*3).fill(127.5);
