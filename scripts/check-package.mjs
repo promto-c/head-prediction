@@ -19,7 +19,8 @@ try {
   const installed=join(consumer,'node_modules','@bb-studio','head-prediction','dist');
   const metadata=JSON.parse(await readFile(join(installed,'..','package.json'),'utf8'));
   assert.equal(metadata.license,'Apache-2.0');
-  assert.equal(metadata.private,true);
+  assert.notEqual(metadata.private,true);
+  assert.equal(metadata.publishConfig.access,'public');
   for(const path of await readdir(installed,{recursive:true})){
     if(!path.endsWith('.js'))continue;
     const code=await readFile(join(installed,path),'utf8');

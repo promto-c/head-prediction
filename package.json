@@ -1,7 +1,6 @@
 {
   "name": "@bb-studio/head-prediction",
   "version": "0.1.0",
-  "private": true,
   "description": "Browser WebGPU inference for Google GNM v4 GLR and GMR.",
   "type": "module",
   "license": "Apache-2.0",
