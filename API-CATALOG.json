@@ -1,0 +1,20 @@
+{
+  "package": "@bb-studio/head-prediction",
+  "version": "0.1.0",
+  "entryPoint": ".",
+  "exports": [
+    {"name":"GLR_EDGE","category":"model","description":"GLR Edge XXS static FP32 plan descriptor"},
+    {"name":"GLR_LARGE","category":"model","description":"GLR Large qualified mixed-weight descriptor"},
+    {"name":"GMR_LARGE","category":"model","description":"GMR Large camera-conditioned descriptor"},
+    {"name":"GLR_SIDE","category":"contract","description":"GLR input crop width and height (448)"},
+    {"name":"GLR_LANDMARK_COUNT","category":"contract","description":"GLR output landmark count (729)"},
+    {"name":"GMR_SIDE","category":"contract","description":"GMR input crop width and height (252)"},
+    {"name":"validateGLRInput","category":"contract","description":"Reject incompatible RGB crop"},
+    {"name":"validateGMRInput","category":"contract","description":"Reject incompatible RGB crop and camera intrinsics"},
+    {"name":"createFetchAssetLoader","category":"assets","description":"Read physical assets from an explicit directory"},
+    {"name":"getPredictionDeviceRequirements","category":"device","description":"Negotiate WebGPU descriptor before device creation"},
+    {"name":"createGLRSession","category":"inference","description":"Create a landmark prediction session on supplied device"},
+    {"name":"createGMRSession","category":"inference","description":"Create geometry prediction session on supplied device"}
+  ],
+  "types": ["AssetLoader","VerifiedAssetLoader","GLRModel","GLRWeightPolicy","GLRResult","GMRResult","PredictionSelection","PredictionProgress","PredictionDeviceRequirements","GLRSession","GLRSessionOptions","GMRSession","GMRSessionOptions"]
+}

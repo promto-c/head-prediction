@@ -1,0 +1,9 @@
+# Python 3.12; CPU-only conversion environment used for release qualification.
+numpy==2.5.5
+onnx==1.24.0
+tf2onnx==1.17.0
+tensorflow==2.22.0
+ai-edge-litert==2.5.0
+protobuf==7.37.1
+flatbuffers==26.12.11
+ml-dtypes==0.7.0

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+coverage/
+
+# Optional standalone model exporter workspace
+.venv/
+__pycache__/
+/exports/

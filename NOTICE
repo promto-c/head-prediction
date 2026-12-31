@@ -1,0 +1,15 @@
+Head Prediction
+
+Model architecture and checkpoint compatibility are based on Google's GNM v4
+(GLR and GMR) project, Copyright Google LLC:
+https://github.com/google/GNM
+https://huggingface.co/google/glr-v4
+https://huggingface.co/google/gmr-v4
+Upstream GLR and GMR models are licensed under Apache-2.0. This independent
+implementation uses custom WebGPU execution of the original model graphs.
+The separately distributed checkpoints derive from the official LiteRT
+models: packed tensors and an Edge execution plan, with FP16 storage for
+selected large weights. This package is not an official Google release.
+
+The @bb-studio/gpu-inference dependency is licensed under Apache-2.0; its
+license and notice apply to that dependency.

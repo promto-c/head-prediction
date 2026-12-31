@@ -1,0 +1,53 @@
+{
+  "name": "@bb-studio/head-prediction",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser WebGPU inference for Google GNM v4 GLR and GMR.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE",
+    "NOTICE",
+    "API-CATALOG.json",
+    "API-CATALOG.md",
+    "docs/api.md",
+    "examples/predict.ts"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs && tsc --emitDeclarationOnly --declaration --stripInternal --outDir dist/types && node scripts/prune-declarations.mjs",
+    "test": "node scripts/catalog.mjs --check && node --test tests/contract.test.mjs tests/native-allocator-reuse.mjs",
+    "test:package": "node scripts/check-package.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check",
+    "catalog:generate": "node scripts/catalog.mjs"
+  },
+  "dependencies": {
+    "@bb-studio/gpu-inference": "0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.5",
+    "playwright-core": "1.63.0",
+    "@webgpu/types": "0.1.74"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promto-c/head-prediction.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
